@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FarmServe Hub – smart-farm service requests</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="top">
+    <div><h1>FarmServe Hub</h1><p class="tag">Field service requests for smart farms</p></div>
+    <nav aria-label="Account"><span id="whoami"></span> <button type="button" id="logout" hidden>Sign out</button></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <p id="notice" role="status" aria-live="polite"></p>
+
+    <section id="login-view" class="card" aria-labelledby="login-h" hidden>
+      <h2 id="login-h">Sign in</h2>
+      <form id="login-form" novalidate>
+        <div class="row"><label for="username">Username</label><input id="username" name="username" autocomplete="username" required></div>
+        <div class="row"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+        <p class="err" id="login-error" role="alert"></p>
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <div id="app-view" hidden>
+      <section aria-labelledby="ov-h"><h2 id="ov-h">Overview <span class="muted">(requests matching the current filters)</span></h2><ul id="counts" class="counts"></ul></section>
+      <div class="grid">
+        <div>
+          <section class="card" aria-labelledby="find-h">
+            <h2 id="find-h">Find requests</h2>
+            <form id="filter-form" class="filters">
+              <div class="row"><label for="f-q">Search field or description</label><input id="f-q" type="search" maxlength="60"></div>
+              <div class="row"><label for="f-status">Status</label>
+                <select id="f-status"><option value="">All statuses</option><option value="open">Open</option><option value="assigned">Assigned</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option></select></div>
+              <div class="row"><label for="f-category">Category</label>
+                <select id="f-category"><option value="">All categories</option><option value="irrigation">Irrigation</option><option value="sensor">Sensor</option><option value="soil_test">Soil test</option><option value="pest_scouting">Pest scouting</option><option value="equipment">Equipment</option></select></div>
+              <button type="submit">Apply</button>
+            </form>
+          </section>
+          <section aria-labelledby="list-h">
+            <h2 id="list-h">Requests <span id="result-count" class="muted"></span></h2>
+            <ul id="list" class="list"></ul>
+          </section>
+        </div>
+        <div>
+          <section class="card" id="detail" aria-labelledby="detail-h" tabindex="-1"><h2 id="detail-h">Request details</h2><div id="detail-body"><p class="muted">Select a request to see its details.</p></div></section>
+          <section class="card" id="new-view" aria-labelledby="new-h">
+            <h2 id="new-h">New service request</h2>
+            <form id="new-form" novalidate>
+              <div class="row"><label for="n-field">Field or location</label><input id="n-field" name="field" maxlength="40" aria-describedby="e-field"><p class="err" id="e-field"></p></div>
+              <div class="row"><label for="n-category">Category</label>
+                <select id="n-category" name="category" aria-describedby="e-category"><option value="">Choose…</option><option value="irrigation">Irrigation</option><option value="sensor">Sensor</option><option value="soil_test">Soil test</option><option value="pest_scouting">Pest scouting</option><option value="equipment">Equipment</option></select><p class="err" id="e-category"></p></div>
+              <div class="row"><label for="n-priority">Priority</label>
+                <select id="n-priority" name="priority" aria-describedby="e-priority"><option value="">Choose…</option><option value="low">Low</option><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select><p class="err" id="e-priority"></p></div>
+              <div class="row"><label for="n-description">Description</label><textarea id="n-description" name="description" rows="4" maxlength="500" aria-describedby="e-description"></textarea><p class="err" id="e-description"></p></div>
+              <div class="row"><label for="n-contact">Contact (email or phone)</label><input id="n-contact" name="contact" aria-describedby="e-contact"><p class="err" id="e-contact"></p></div>
+              <button type="submit">Submit request</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer><p>FarmServe Hub · CSE362c / CSE5531 · Fall 2026</p></footer>
+</body>
+</html>

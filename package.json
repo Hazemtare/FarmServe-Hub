@@ -1,0 +1,13 @@
+{
+  "name": "farmserve-hub",
+  "version": "1.0.0",
+  "description": "FarmServe Hub - a ServiceHub web app for smart-farm field service requests (CSE362c / CSE5531, Fall 2026)",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec \"test/*.test.js\""
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

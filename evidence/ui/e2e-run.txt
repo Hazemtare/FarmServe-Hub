@@ -1,0 +1,13 @@
+J1 farmer1 sees 5 requests
+J1 filter status=open -> 2 requests
+J2 invalid submit shows errors: Field name must be 2–40 characters. | Description must be 10–500 characters.
+focus moved to: n-field
+J2 notice: Request #9 submitted.
+list now 6
+keyboard select -> detail heading: Greenhouse 2
+J3: Request #9 is now Assigned.
+J3: Request #9 is now In progress.
+J3 resolve w/o note -> A resolution note of 10–500 characters is required.
+J3: Request #9 is now Resolved.
+narrow: horizontal overflow = False
+console errors: ['Failed to load resource: the server responded with a status of 401 (Unauthorized)', 'Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)', 'Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)']

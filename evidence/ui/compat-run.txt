@@ -1,0 +1,3 @@
+chromium OK  items: 5  overflow: False
+firefox NOT RUN: BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1543/firefox/fire
+webkit NOT RUN: BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh

@@ -1,0 +1,39 @@
+
+> farmserve-hub@1.0.0 test
+> node --disable-warning=ExperimentalWarning --test --test-reporter=spec "test/*.test.js"
+
+✔ auth: wrong password -> 401 and no cookie; unauthenticated API -> 401 (301.001755ms)
+✔ auth: session cookie is HttpOnly + SameSite=Strict (46.402489ms)
+✔ J1 browse/filter/search: technician sees all, farmer sees only own, filters narrow results (15.083093ms)
+✔ J2 create: valid -> 201 + Location + persisted row (not just a 2xx) (7.958982ms)
+✔ J2 create: invalid input -> 422 with per-field errors and NO row stored (3.257624ms)
+✔ J3 update: technician progresses open -> assigned -> in_progress -> resolved; stored data verified (19.562055ms)
+✔ BR-1: skipping a workflow step -> 409 and stored row unchanged (12.104001ms)
+✔ BR-2: resolving without a resolution note -> 422 and status not changed (15.365401ms)
+✔ BR-3: a field may have at most 3 active requests (4th -> 409, count stays 3) (25.495026ms)
+✔ DELETE: owner may delete an open request; non-open -> 409; other farmer -> 404 (20.955646ms)
+✔ persistence: data survives a server restart (same DB file) (289.838692ms)
+✔ HTTP: 404 unknown route, 405 bad method, 400 malformed JSON, 415 wrong content type, 413 oversized body (15.912893ms)
+✔ SEC authz: farmer cannot PATCH (403); farmer cannot read another farmer’s request (404) (6.006729ms)
+✔ SEC injection: SQL metacharacters are data, never code (10.264221ms)
+✔ SEC XSS: script payload is stored/returned as inert text (UI renders via textContent) (5.474562ms)
+✔ SEC headers: CSP, nosniff, frame deny, no-store on API and static responses (5.94596ms)
+✔ SEC static: path traversal cannot read server source (12.302689ms)
+✔ SEC login throttle: 6th failed attempt -> 429 (436.007136ms)
+✔ SEC passwords are stored as salted hashes, not plaintext (0.566192ms)
+✔ SEC logout invalidates the session server-side (59.722293ms)
+✔ state: event -> state -> derived data (sorted by priority then newest; counts per status) (1.378365ms)
+✔ state: upsert replaces or prepends; removed clears selection; reduce is pure (0.427448ms)
+✔ state: logging out clears data; unknown action returns same state (0.128088ms)
+✔ queryString omits empty filters (0.154911ms)
+✔ a11y: lang, viewport, single h1, skip link, main landmark, live region (0.24494ms)
+✔ a11y: every input/select/textarea has a matching <label for> (0.358618ms)
+✔ security: client never uses innerHTML/eval/document.write (comments ignored) (0.205525ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1638.098407

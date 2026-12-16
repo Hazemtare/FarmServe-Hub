@@ -1,0 +1,10 @@
+== server access log: the request behind the '0 Open' screenshot
+GET /api/requests?q=East+Orchard -> 200
+
+== database truth at the same moment (counts by status, all rows)
+[
+  [Object: null prototype] { status: 'assigned', n: 2 },
+  [Object: null prototype] { status: 'in_progress', n: 1 },
+  [Object: null prototype] { status: 'open', n: 6 },
+  [Object: null prototype] { status: 'resolved', n: 2 }
+]

@@ -1,0 +1,8 @@
+✔ J2 create: valid -> 201 + Location + persisted row (not just a 2xx) (7.958982ms)
+✔ J2 create: invalid input -> 422 with per-field errors and NO row stored (3.257624ms)
+✔ J3 update: technician progresses open -> assigned -> in_progress -> resolved; stored data verified (19.562055ms)
+✔ BR-1: skipping a workflow step -> 409 and stored row unchanged (12.104001ms)
+✔ BR-2: resolving without a resolution note -> 422 and status not changed (15.365401ms)
+✔ BR-3: a field may have at most 3 active requests (4th -> 409, count stays 3) (25.495026ms)
+✔ persistence: data survives a server restart (same DB file) (289.838692ms)
+✔ HTTP: 404 unknown route, 405 bad method, 400 malformed JSON, 415 wrong content type, 413 oversized body (15.912893ms)

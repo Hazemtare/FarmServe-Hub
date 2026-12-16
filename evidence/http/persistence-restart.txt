@@ -1,0 +1,17 @@
+== before restart: stored requests with field 'HTTP Plot'
+[
+  [Object: null prototype] {
+    id: 10,
+    field: 'HTTP Plot',
+    status: 'open'
+  },
+  [Object: null prototype] {
+    id: 11,
+    field: 'HTTP Plot',
+    status: 'open'
+  }
+]
+== server stopped (process killed), restarting ==
+== after restart: GET /api/requests?q=HTTP+Plot
+11 HTTP Plot open
+10 HTTP Plot open
