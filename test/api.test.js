@@ -196,3 +196,22 @@ test('Validation rejects values outside field and description boundaries', async
   }
 });
 
+test('SEC session: malformed and unknown session tokens are rejected', async () => {
+  const malformed = await call(base, 'GET', '/api/me', null, 'sid=invalid-token');
+  assert.equal(malformed.status, 401);
+
+  const unknown = await call(base, 'GET', '/api/me', null, `sid=${'a'.repeat(64)}`);
+  assert.equal(unknown.status, 401);
+});
+
+test('SEC session: expired session is rejected after 8 hours', async () => {
+  const cookie = await login(base, 'farmer1', 'farmer123');
+  const token = cookie.split('=')[1];
+
+  app.db.prepare('UPDATE sessions SET created_at = ? WHERE token = ?')
+    .run(Date.now() - (8 * 3600_000) - 1000, token);
+
+  const response = await call(base, 'GET', '/api/me', null, cookie);
+  assert.equal(response.status, 401);
+});
+
