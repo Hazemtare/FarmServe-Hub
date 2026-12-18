@@ -140,3 +140,59 @@ test('SEC logout invalidates the session server-side', async () => {
   const c = await login(base, 'farmer1', 'farmer123'); await call(base, 'POST', '/api/logout', {}, c);
   assert.equal((await call(base, 'GET', '/api/me', null, c)).status, 401);
 });
+
+test('Validation boundaries: field name accepts 2 and 40 characters', async () => {
+  const { app, base } = await start();
+  try {
+    const farmer = await login(base, 'farmer1', 'farmer123');
+
+    const min = await call(base, 'POST', '/api/requests', valid({ field: 'AB' }), farmer);
+    assert.equal(min.status, 201);
+
+    const max = await call(base, 'POST', '/api/requests', valid({ field: 'F'.repeat(40) }), farmer);
+    assert.equal(max.status, 201);
+  } finally {
+    await app.close();
+  }
+});
+
+test('Validation boundaries: description accepts 10 and 500 characters', async () => {
+  const { app, base } = await start();
+  try {
+    const farmer = await login(base, 'farmer1', 'farmer123');
+
+    const min = await call(base, 'POST', '/api/requests', valid({ description: 'D'.repeat(10) }), farmer);
+    assert.equal(min.status, 201);
+
+    const max = await call(base, 'POST', '/api/requests', valid({ description: 'D'.repeat(500) }), farmer);
+    assert.equal(max.status, 201);
+  } finally {
+    await app.close();
+  }
+});
+
+test('Validation rejects values outside field and description boundaries', async () => {
+  const { app, base } = await start();
+  try {
+    const farmer = await login(base, 'farmer1', 'farmer123');
+
+    const shortField = await call(base, 'POST', '/api/requests', valid({ field: 'A' }), farmer);
+    assert.equal(shortField.status, 422);
+    assert.ok(shortField.body.errors.field);
+
+    const longField = await call(base, 'POST', '/api/requests', valid({ field: 'F'.repeat(41) }), farmer);
+    assert.equal(longField.status, 422);
+    assert.ok(longField.body.errors.field);
+
+    const shortDescription = await call(base, 'POST', '/api/requests', valid({ description: 'D'.repeat(9) }), farmer);
+    assert.equal(shortDescription.status, 422);
+    assert.ok(shortDescription.body.errors.description);
+
+    const longDescription = await call(base, 'POST', '/api/requests', valid({ description: 'D'.repeat(501) }), farmer);
+    assert.equal(longDescription.status, 422);
+    assert.ok(longDescription.body.errors.description);
+  } finally {
+    await app.close();
+  }
+});
+
