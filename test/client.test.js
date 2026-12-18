@@ -35,3 +35,17 @@ test('security: client never uses innerHTML/eval/document.write (comments ignore
   const code = js.replace(/\/\/.*$/gm, '');
   assert.ok(!/innerHTML|outerHTML|eval\(|document\.write|insertAdjacentHTML/.test(code));
 });
+test('a11y: new request form fields declare required constraints', () => {
+  assert.match(html, /id="n-field"[^>]*required[^>]*minlength="2"/);
+  assert.match(html, /id="n-category"[^>]*required/);
+  assert.match(html, /id="n-priority"[^>]*required/);
+  assert.match(html, /id="n-description"[^>]*required[^>]*minlength="10"/);
+  assert.match(html, /id="n-contact"[^>]*required/);
+});
+
+test('a11y: new request form fields retain accessible error descriptions', () => {
+  for (const field of ['field', 'category', 'priority', 'description', 'contact']) {
+    assert.match(html, new RegExp(`id="n-${field}"[^>]*aria-describedby="e-${field}"`));
+    assert.match(html, new RegExp(`id="e-${field}"`));
+  }
+});
