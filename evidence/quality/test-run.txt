@@ -2,38 +2,45 @@
 > farmserve-hub@1.0.0 test
 > node --disable-warning=ExperimentalWarning --test --test-reporter=spec "test/*.test.js"
 
-✔ auth: wrong password -> 401 and no cookie; unauthenticated API -> 401 (301.001755ms)
-✔ auth: session cookie is HttpOnly + SameSite=Strict (46.402489ms)
-✔ J1 browse/filter/search: technician sees all, farmer sees only own, filters narrow results (15.083093ms)
-✔ J2 create: valid -> 201 + Location + persisted row (not just a 2xx) (7.958982ms)
-✔ J2 create: invalid input -> 422 with per-field errors and NO row stored (3.257624ms)
-✔ J3 update: technician progresses open -> assigned -> in_progress -> resolved; stored data verified (19.562055ms)
-✔ BR-1: skipping a workflow step -> 409 and stored row unchanged (12.104001ms)
-✔ BR-2: resolving without a resolution note -> 422 and status not changed (15.365401ms)
-✔ BR-3: a field may have at most 3 active requests (4th -> 409, count stays 3) (25.495026ms)
-✔ DELETE: owner may delete an open request; non-open -> 409; other farmer -> 404 (20.955646ms)
-✔ persistence: data survives a server restart (same DB file) (289.838692ms)
-✔ HTTP: 404 unknown route, 405 bad method, 400 malformed JSON, 415 wrong content type, 413 oversized body (15.912893ms)
-✔ SEC authz: farmer cannot PATCH (403); farmer cannot read another farmer’s request (404) (6.006729ms)
-✔ SEC injection: SQL metacharacters are data, never code (10.264221ms)
-✔ SEC XSS: script payload is stored/returned as inert text (UI renders via textContent) (5.474562ms)
-✔ SEC headers: CSP, nosniff, frame deny, no-store on API and static responses (5.94596ms)
-✔ SEC static: path traversal cannot read server source (12.302689ms)
-✔ SEC login throttle: 6th failed attempt -> 429 (436.007136ms)
-✔ SEC passwords are stored as salted hashes, not plaintext (0.566192ms)
-✔ SEC logout invalidates the session server-side (59.722293ms)
-✔ state: event -> state -> derived data (sorted by priority then newest; counts per status) (1.378365ms)
-✔ state: upsert replaces or prepends; removed clears selection; reduce is pure (0.427448ms)
-✔ state: logging out clears data; unknown action returns same state (0.128088ms)
-✔ queryString omits empty filters (0.154911ms)
-✔ a11y: lang, viewport, single h1, skip link, main landmark, live region (0.24494ms)
-✔ a11y: every input/select/textarea has a matching <label for> (0.358618ms)
-✔ security: client never uses innerHTML/eval/document.write (comments ignored) (0.205525ms)
-ℹ tests 27
+✔ auth: wrong password -> 401 and no cookie; unauthenticated API -> 401 (200.5324ms)
+✔ auth: session cookie is HttpOnly + SameSite=Strict (44.9908ms)
+✔ J1 browse/filter/search: technician sees all, farmer sees only own, filters narrow results (5.7847ms)
+✔ J2 create: valid -> 201 + Location + persisted row (not just a 2xx) (6.0349ms)
+✔ J2 create: invalid input -> 422 with per-field errors and NO row stored (1.3892ms)
+✔ J3 update: technician progresses open -> assigned -> in_progress -> resolved; stored data verified (19.7041ms)
+✔ BR-1: skipping a workflow step -> 409 and stored row unchanged (6.7548ms)
+✔ BR-2: resolving without a resolution note -> 422 and status not changed (15.2698ms)
+✔ BR-3: a field may have at most 3 active requests (4th -> 409, count stays 3) (15.1125ms)
+✔ DELETE: owner may delete an open request; non-open -> 409; other farmer -> 404 (14.5944ms)
+✔ persistence: data survives a server restart (same DB file) (273.3345ms)
+✔ HTTP: 404 unknown route, 405 bad method, 400 malformed JSON, 415 wrong content type, 413 oversized body (5.1387ms)
+✔ SEC authz: farmer cannot PATCH (403); farmer cannot read another farmer’s request (404) (1.7098ms)
+✔ SEC injection: SQL metacharacters are data, never code (5.806ms)
+✔ SEC XSS: script payload is stored/returned as inert text (UI renders via textContent) (5.0689ms)
+✔ SEC headers: CSP, nosniff, frame deny, no-store on API and static responses (2.8658ms)
+✔ SEC static: path traversal cannot read server source (1.7993ms)
+✔ SEC login throttle: 6th failed attempt -> 429 (371.7296ms)
+✔ SEC passwords are stored as salted hashes, not plaintext (0.3949ms)
+✔ SEC logout invalidates the session server-side (53.5366ms)
+✔ Validation boundaries: field name accepts 2 and 40 characters (219.9643ms)
+✔ Validation boundaries: description accepts 10 and 500 characters (223.172ms)
+✔ Validation rejects values outside field and description boundaries (214.4976ms)
+✔ SEC session: malformed and unknown session tokens are rejected (1.8273ms)
+✔ SEC session: expired session is rejected after 8 hours (46.9912ms)
+✔ state: event -> state -> derived data (sorted by priority then newest; counts per status) (1.2064ms)
+✔ state: upsert replaces or prepends; removed clears selection; reduce is pure (0.2282ms)
+✔ state: logging out clears data; unknown action returns same state (0.0947ms)
+✔ queryString omits empty filters (0.8407ms)
+✔ a11y: lang, viewport, single h1, skip link, main landmark, live region (0.321ms)
+✔ a11y: every input/select/textarea has a matching <label for> (0.3708ms)
+✔ security: client never uses innerHTML/eval/document.write (comments ignored) (0.1816ms)
+✔ a11y: new request form fields declare required constraints (0.2463ms)
+✔ a11y: new request form fields retain accessible error descriptions (0.3203ms)
+ℹ tests 34
 ℹ suites 0
-ℹ pass 27
+ℹ pass 34
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1638.098407
+ℹ duration_ms 2033.9965

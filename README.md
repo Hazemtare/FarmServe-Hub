@@ -1,42 +1,321 @@
 # FarmServe Hub
 
-A small **ServiceHub** web app for a smart-farm service domain: farmers request field services (irrigation, sensors, soil tests, pest scouting, equipment) and technicians work the requests through a fixed workflow.
-CSE362c / CSE5531 · Web Design Concepts · Fall 2026. Zero npm dependencies.
+
+
+FarmServe Hub is a web application for managing smart-farm field service requests. Farmers can submit requests for irrigation, sensors, soil tests, pest scouting, and equipment services. Technicians can review requests and progress them through a defined workflow.
+
+
+
+**Course:** CSE362c / CSE5531
+
+**Semester:** Fall 2026
+
+**Dependencies:** Zero external npm dependencies.
+
+
 
 ## Prerequisites
-- Node.js **22.13 or newer** (uses the built-in `node:sqlite` and `node:test`). Check with `node -v`.
 
-## Run
+
+
+- Node.js **22.13 or newer**.
+
+- Check your installed version using `node -v`.
+
+
+
+## Run the application
+
+
+
 ```bash
-npm start            # http://127.0.0.1:3000  (PORT=3100 npm start to change the port)
-npm test             # 27 automated tests (API, validation, business rules, security, client state, accessibility)
+
+npm start
+
 ```
-The SQLite database is created and seeded automatically at `data/servicehub.db` on first start and **survives restarts**. Delete the file to reset.
 
-## Demo accounts (demo data only – change before any real deployment)
+
+
+Open: `http://127.0.0.1:3000`
+
+
+
+To use a different port:
+
+
+
+```bash
+
+PORT=3100 npm start
+
+```
+
+
+
+Run the automated tests:
+
+
+
+```bash
+
+npm test
+
+```
+
+
+
+The current automated test suite contains **34 tests** covering API functionality, validation, business rules, security, client state, and accessibility.
+
+
+
+The SQLite database is created and seeded automatically at `data/servicehub.db` on first start. Data persists across server restarts. Delete the database file to reset the demo data.
+
+
+
+## Demo accounts
+
+
+
+These accounts are for demonstration purposes only.
+
+
+
 | Username | Password | Role |
-|---|---|---|
-| farmer1 | farmer123 | farmer (sees/creates own requests) |
-| farmer2 | farmer456 | farmer |
-| tech1 | tech123 | technician (sees all, progresses requests) |
 
-## The three user journeys
-- **J1 Browse/discover** – sign in, use *Find requests* (text search, status, category). Click a request for details.
-- **J2 Create/submit** – *New service request* form → `POST /api/requests` → server validates → row saved in SQLite → list updates. Try a short description to see server-side errors.
-- **J3 Review/update** – sign in as `tech1`, open a request, press *Mark as …* (open → assigned → in progress → resolved; resolving needs a note).
+|---|---|---|
+
+| farmer1 | farmer123 | Farmer |
+
+| farmer2 | farmer456 | Farmer |
+
+| tech1 | tech123 | Technician |
+
+
+
+Farmers can view and manage their own requests. Technicians can view requests and progress them through the workflow.
+
+
+
+## Main user journeys
+
+
+
+### J1: Browse and discover requests
+
+- Sign in.
+
+- Browse service requests.
+
+- Search by text and filter by status or category.
+
+- Select a request to view its details.
+
+
+
+### J2: Create and submit a request
+
+- Complete the new service request form.
+
+- Submit the request.
+
+- The server validates the submitted data.
+
+- Valid requests are saved in SQLite and displayed in the application.
+
+- Invalid inputs display field-specific validation errors.
+
+
+
+### J3: Review and update requests
+
+- Sign in using the technician account.
+
+- Open a service request.
+
+- Progress it through the workflow:
+
+&#x20; `open → assigned → in_progress → resolved`.
+
+- Provide a resolution note before resolving a request.
+
+
 
 ## API summary
-`POST /api/login` · `POST /api/logout` · `GET /api/me` · `GET /api/requests?status=&category=&q=` · `POST /api/requests` (201/422/409) · `GET|PATCH|DELETE /api/requests/:id`
-Business rules: **BR-1** workflow steps cannot be skipped (409) · **BR-2** resolving needs a 10–500 char note (422) · **BR-3** max 3 active requests per field (409).
 
-## Layout
+
+
+| Method | Endpoint | Purpose |
+
+|---|---|---|
+
+| POST | `/api/login` | Authenticate a user |
+
+| POST | `/api/logout` | End a session |
+
+| GET | `/api/me` | Retrieve the current user |
+
+| GET | `/api/requests` | Browse and filter requests |
+
+| POST | `/api/requests` | Create a request |
+
+| GET | `/api/requests/:id` | Retrieve request details |
+
+| PATCH | `/api/requests/:id` | Update a request |
+
+| DELETE | `/api/requests/:id` | Delete an eligible request |
+
+
+
+### Business rules
+
+
+
+- **BR-1:** Workflow steps cannot be skipped.
+
+- **BR-2:** Resolving a request requires a resolution note.
+
+- **BR-3:** A field can have a maximum of three active requests.
+
+
+
+## Project structure
+
+
+
+```text
+
+FarmServe-Hub/
+
+├── data/
+
+├── docs/
+
+├── evidence/
+
+│   ├── http/
+
+│   ├── quality/
+
+│   ├── security/
+
+│   ├── ui/
+
+│   └── validation/
+
+├── public/
+
+├── test/
+
+├── package.json
+
+├── README.md
+
+└── server.js
+
 ```
-server.js          HTTP routing, validation, business rules, SQLite
-public/            index.html, styles.css, state.js (pure state), app.js (events + rendering)
-test/              node:test suites
-evidence/          ui/ http/ validation/ quality/ security/  (reproducible logs + screenshots)
-docs/              defect log, accessibility & security checklists, demo script
+
+
+
+## Testing and submission evidence
+
+
+
+The `evidence/` directory contains supporting project evidence:
+
+
+
+- **HTTP:** API contract tests, request transcripts, server logs, and database persistence evidence.
+
+- **UI:** screenshots of the three user journeys, validation errors, responsive layout, and compatibility checks.
+
+- **Quality:** automated test results and diagnosis overview.
+
+- **Security:** security and accessibility test results.
+
+- **Validation:** validation and business-rule evidence.
+
+
+
+### Reproducing the evidence
+
+
+
+Run the automated tests:
+
+
+
+```bash
+
+npm test
+
 ```
-## Reproducing the evidence
-`npm test -- --test-reporter=spec` · `bash evidence/http/contract.sh` (server on :3100) · `python3 evidence/ui/e2e_journey.py` (needs `pip install playwright && playwright install`).
-Final version tag/hash: `[TEAM: git tag v1.0.0 → paste hash here]`
+
+
+
+Run the HTTP contract script:
+
+
+
+```bash
+
+bash evidence/http/contract.sh
+
+```
+
+
+
+Run the end-to-end UI journey:
+
+
+
+```bash
+
+python3 evidence/ui/e2e_journey.py
+
+```
+
+
+
+The UI journey requires Playwright:
+
+
+
+```bash
+
+pip install playwright
+
+playwright install
+
+```
+
+
+
+The HTTP contract script and UI journey may require the application to be running on the configured port. Check their instructions before execution.
+
+
+
+## Documentation
+
+
+
+Additional project documentation is available in `docs/`:
+
+
+
+- `CHECKLISTS.md`
+
+- `DEFECTS.md`
+
+- `DEMO_SCRIPT.md`
+
+
+
+## Git repository
+
+
+
+GitHub repository: https://github.com/Hazemtare/FarmServe-Hub
+
+
+
+The repository history contains the initial project setup and subsequent implementation, testing, security, and accessibility improvements.
