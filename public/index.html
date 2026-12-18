@@ -51,13 +51,13 @@
           <section class="card" id="new-view" aria-labelledby="new-h">
             <h2 id="new-h">New service request</h2>
             <form id="new-form" novalidate>
-              <div class="row"><label for="n-field">Field or location</label><input id="n-field" name="field" maxlength="40" aria-describedby="e-field"><p class="err" id="e-field"></p></div>
+              <div class="row"><label for="n-field">Field or location</label><input id="n-field" name="field" required minlength="2" maxlength="40" aria-describedby="e-field"><p class="err" id="e-field"></p></div>
               <div class="row"><label for="n-category">Category</label>
-                <select id="n-category" name="category" aria-describedby="e-category"><option value="">Choose…</option><option value="irrigation">Irrigation</option><option value="sensor">Sensor</option><option value="soil_test">Soil test</option><option value="pest_scouting">Pest scouting</option><option value="equipment">Equipment</option></select><p class="err" id="e-category"></p></div>
+                <select id="n-category" name="category" required aria-describedby="e-category"><option value="">Choose…</option><option value="irrigation">Irrigation</option><option value="sensor">Sensor</option><option value="soil_test">Soil test</option><option value="pest_scouting">Pest scouting</option><option value="equipment">Equipment</option></select><p class="err" id="e-category"></p></div>
               <div class="row"><label for="n-priority">Priority</label>
-                <select id="n-priority" name="priority" aria-describedby="e-priority"><option value="">Choose…</option><option value="low">Low</option><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select><p class="err" id="e-priority"></p></div>
-              <div class="row"><label for="n-description">Description</label><textarea id="n-description" name="description" rows="4" maxlength="500" aria-describedby="e-description"></textarea><p class="err" id="e-description"></p></div>
-              <div class="row"><label for="n-contact">Contact (email or phone)</label><input id="n-contact" name="contact" aria-describedby="e-contact"><p class="err" id="e-contact"></p></div>
+                <select id="n-priority" name="priority" required aria-describedby="e-priority"><option value="">Choose…</option><option value="low">Low</option><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select><p class="err" id="e-priority"></p></div>
+              <div class="row"><label for="n-description">Description</label><textarea id="n-description" name="description" required minlength="10" rows="4" maxlength="500" aria-describedby="e-description"></textarea><p class="err" id="e-description"></p></div>
+              <div class="row"><label for="n-contact">Contact (email or phone)</label><input id="n-contact" name="contact" required aria-describedby="e-contact"><p class="err" id="e-contact"></p></div>
               <button type="submit">Submit request</button>
             </form>
           </section>
